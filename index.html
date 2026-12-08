@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f3d5e">
+<meta name="application-name" content="Packing List">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Packing List">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230f3d5e%22%2F%3E%3Crect%20x%3D%22196%22%20y%3D%2296%22%20width%3D%22120%22%20height%3D%2270%22%20rx%3D%2226%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2230%22%2F%3E%3Crect%20x%3D%2296%22%20y%3D%22160%22%20width%3D%22320%22%20height%3D%22256%22%20rx%3D%2244%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22176%22%20y%3D%22214%22%20width%3D%2224%22%20height%3D%22150%22%20rx%3D%2212%22%20fill%3D%22%230f6cbd%22%2F%3E%3Crect%20x%3D%22312%22%20y%3D%22214%22%20width%3D%2224%22%20height%3D%22150%22%20rx%3D%2212%22%20fill%3D%22%230f6cbd%22%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230f3d5e%22%2F%3E%3Crect%20x%3D%22196%22%20y%3D%2296%22%20width%3D%22120%22%20height%3D%2270%22%20rx%3D%2226%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2230%22%2F%3E%3Crect%20x%3D%2296%22%20y%3D%22160%22%20width%3D%22320%22%20height%3D%22256%22%20rx%3D%2244%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22176%22%20y%3D%22214%22%20width%3D%2224%22%20height%3D%22150%22%20rx%3D%2212%22%20fill%3D%22%230f6cbd%22%2F%3E%3Crect%20x%3D%22312%22%20y%3D%22214%22%20width%3D%2224%22%20height%3D%22150%22%20rx%3D%2212%22%20fill%3D%22%230f6cbd%22%2F%3E%3C%2Fsvg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Packing%20List%22%2C%22short_name%22%3A%22Packing%20List%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f3f5f8%22%2C%22theme_color%22%3A%22%230f3d5e%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%2520512%2520512%2522%253E%253Crect%2520width%253D%2522512%2522%2520height%253D%2522512%2522%2520rx%253D%2522112%2522%2520fill%253D%2522%25230f3d5e%2522%252F%253E%253Crect%2520x%253D%2522196%2522%2520y%253D%252296%2522%2520width%253D%2522120%2522%2520height%253D%252270%2522%2520rx%253D%252226%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%2523ffffff%2522%2520stroke-width%253D%252230%2522%252F%253E%253Crect%2520x%253D%252296%2522%2520y%253D%2522160%2522%2520width%253D%2522320%2522%2520height%253D%2522256%2522%2520rx%253D%252244%2522%2520fill%253D%2522%2523ffffff%2522%252F%253E%253Crect%2520x%253D%2522176%2522%2520y%253D%2522214%2522%2520width%253D%252224%2522%2520height%253D%2522150%2522%2520rx%253D%252212%2522%2520fill%253D%2522%25230f6cbd%2522%252F%253E%253Crect%2520x%253D%2522312%2522%2520y%253D%2522214%2522%2520width%253D%252224%2522%2520height%253D%2522150%2522%2520rx%253D%252212%2522%2520fill%253D%2522%25230f6cbd%2522%252F%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D">
+<title>Packing List</title>
+<style>
+  :root {
+    --bg: #f3f5f8;
+    --card: #ffffff;
+    --text: #16202b;
+    --muted: #64748b;
+    --line: #e3e8ee;
+    --accent: #0f6cbd;
+    --accent-soft: #e7f1fb;
+    --danger: #c62828;
+    --danger-soft: #fdecec;
+    --bar-track: #dde4ec;
+    --done: #1f8a4c;
+    --shadow: 0 1px 3px rgba(16, 32, 48, .08);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f141a;
+      --card: #181f27;
+      --text: #e6edf3;
+      --muted: #94a3b8;
+      --line: #28323d;
+      --accent: #4aa3f0;
+      --accent-soft: #16304a;
+      --danger: #ff6b6b;
+      --danger-soft: #3a1c1f;
+      --bar-track: #2a3440;
+      --done: #3cc47a;
+      --shadow: 0 1px 3px rgba(0, 0, 0, .4);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+
+  /* Header / progress */
+  .top {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+  }
+  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-size: 1.35rem; margin: 0; letter-spacing: -.01em; }
+  .count { font-size: .95rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .count strong { color: var(--text); font-size: 1.05rem; }
+  .bar {
+    margin-top: 10px; height: 10px; border-radius: 999px;
+    background: var(--bar-track); overflow: hidden;
+  }
+  .bar > div {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: var(--accent); transition: width .25s ease, background .25s ease;
+  }
+  .bar.complete > div { background: var(--done); }
+  .progress-note { margin-top: 6px; font-size: .85rem; color: var(--muted); min-height: 1.2em; }
+
+  :root { --page-max: 640px; --gutter: 12px; }
+  main { max-width: var(--page-max); margin: 0 auto; padding: 14px var(--gutter) 0; }
+
+  /* Responsive category columns: 1 column on phones (closed Fold outer screen),
+     2 columns from 600px (open inner screen), 3 columns from 1000px. */
+  @media (min-width: 600px) {
+    :root { --page-max: 1100px; --gutter: 20px; }
+    #cats { column-count: 2; column-gap: var(--gutter); }
+  }
+  @media (min-width: 1000px) {
+    :root { --page-max: 1500px; --gutter: 24px; }
+    #cats { column-count: 3; }
+  }
+
+  /* Reset button */
+  .actions { display: flex; gap: 10px; margin: 0 0 14px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 10px 16px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    font-weight: 600; width: 100%;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+  .btn-primary { background: var(--accent); color: #fff; border-color: transparent; }
+  .btn-sm { min-height: 44px; width: auto; padding: 8px 14px; font-size: .95rem; }
+
+  /* Categories */
+  .cat {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); margin: 0 0 12px; overflow: hidden;
+    break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid;
+    display: inline-block; width: 100%;
+  }
+  .cat-head {
+    display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cat.collapsed .cat-head { border-bottom-color: transparent; }
+  .cat-title {
+    flex: 1; background: none; border: 0; text-align: left; padding: 10px 0;
+    display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 700; font-size: 1.05rem;
+  }
+  .chev { display: inline-block; transition: transform .2s; color: var(--muted); font-size: .8rem; width: 14px; }
+  .cat.collapsed .chev { transform: rotate(-90deg); }
+  .cat-count { font-size: .85rem; font-weight: 600; color: var(--muted); margin-left: auto; padding-right: 4px; font-variant-numeric: tabular-nums; }
+  .cat.all-done .cat-count { color: var(--done); }
+  .icon-btn {
+    min-width: 44px; min-height: 44px; border: 0; background: none; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center; color: var(--muted); font-size: 1.05rem;
+  }
+  .icon-btn:active { background: var(--accent-soft); }
+  .cat-body { display: block; }
+  .cat.collapsed .cat-body { display: none; }
+
+  /* Items */
+  ul.items { list-style: none; margin: 0; padding: 0; }
+  li.item { display: flex; align-items: stretch; border-top: 1px solid var(--line); }
+  li.item:first-child { border-top: 0; }
+  label.row { flex: 1; display: flex; align-items: center; gap: 12px; padding: 10px 4px 10px 14px; min-height: 52px; cursor: pointer; }
+  .row input[type="checkbox"] {
+    appearance: none; -webkit-appearance: none;
+    width: 26px; height: 26px; margin: 0; flex: none;
+    border: 2px solid var(--muted); border-radius: 8px; background: transparent;
+    position: relative; transition: background .15s, border-color .15s;
+  }
+  .row input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+  .row input[type="checkbox"]:checked::after {
+    content: ""; position: absolute; left: 7px; top: 3px; width: 7px; height: 13px;
+    border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg);
+  }
+  .row .label-text { flex: 1; }
+  .row input:checked ~ .label-text { text-decoration: line-through; color: var(--muted); }
+  .del { min-width: 48px; min-height: 48px; border: 0; background: none; color: var(--muted); font-size: 1.2rem; }
+  .del:active { color: var(--danger); }
+
+  .empty { padding: 12px 14px; color: var(--muted); font-size: .95rem; }
+
+  /* Add item */
+  .add-item { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); }
+  .text-input {
+    flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--bg);
+  }
+  .text-input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  .add-cat {
+    display: flex; gap: 8px; margin: 18px 0 6px; padding: 12px;
+    border: 1px dashed var(--line); border-radius: var(--radius);
+  }
+  .section-label { margin: 18px 4px 6px; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+
+  /* Footer */
+  footer { max-width: var(--page-max); margin: 10px auto 0; padding: 12px var(--gutter); display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .link-btn { background: none; border: 0; color: var(--accent); min-height: 44px; padding: 8px 10px; font-size: .95rem; text-decoration: underline; }
+  .storage-note { width: 100%; text-align: center; color: var(--muted); font-size: .8rem; }
+  .tip {
+    width: 100%; margin: 4px 0 2px; padding: 10px 14px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+    color: var(--muted); font-size: .85rem; line-height: 1.45; text-align: center;
+  }
+
+  /* Modal */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 50;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .overlay[hidden] { display: none; }
+  .modal {
+    background: var(--card); color: var(--text); width: 100%; max-width: 480px;
+    border-radius: 18px 18px 0 0; padding: 20px 18px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 20px rgba(0,0,0,.25);
+  }
+  @media (min-width: 520px) {
+    .overlay { align-items: center; }
+    .modal { border-radius: 18px; }
+  }
+  .modal h2 { margin: 0 0 8px; font-size: 1.2rem; }
+  .modal p { margin: 0 0 18px; color: var(--muted); }
+  .modal .row-btns { display: flex; gap: 10px; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: .9rem;
+    z-index: 60; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90vw;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <h1>🧳 Packing List</h1>
+    <div class="count" id="progressText" aria-live="polite"><strong>0</strong> of 0 packed</div>
+  </div>
+  <div class="bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressFill"></div></div>
+  <div class="progress-note" id="progressNote"></div>
+</header>
+
+<main>
+  <div class="actions">
+    <button class="btn btn-danger" id="resetBtn" type="button">↺ Mass Clear / Reset All</button>
+  </div>
+
+  <div id="cats"></div>
+
+  <div class="section-label">Add a category</div>
+  <form class="add-cat" id="addCatForm" autocomplete="off">
+    <input class="text-input" id="newCatName" type="text" placeholder="New category name" aria-label="New category name" maxlength="60">
+    <button class="btn btn-primary btn-sm" type="submit">+ Category</button>
+  </form>
+</main>
+
+<footer>
+  <p class="tip">✈️ Trip coming up? Paste your Navan itinerary share link into your Travelie chat and it'll import your flights and hotels and set check-in and leave-for-the-airport reminders.</p>
+  <button class="link-btn" id="restoreBtn" type="button">Restore default list</button>
+  <div class="storage-note" id="storageNote">Your list and checkmarks are saved on this device.</div>
+</footer>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMsg">
+    <h2 id="modalTitle">Are you sure?</h2>
+    <p id="modalMsg"></p>
+    <div class="row-btns">
+      <button class="btn" id="modalCancel" type="button">Cancel</button>
+      <button class="btn btn-danger" id="modalOk" type="button">Confirm</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "packingList.v2";
+
+  // Default starter list, from Ryan's spreadsheet (Sheet2) plus the Before Leaving checklist.
+  // Edit freely; "Restore default list" brings this back.
+  var DEFAULTS = [
+    { name: "Clothing", items: [
+      "Business casual shirts",
+      "Business casual pants",
+      "Business casual shoes",
+      "Business casual belt",
+      "Business casual socks",
+      "Casual shirts",
+      "Casual pants/shorts",
+      "Casual shoes",
+      "Casual socks",
+      "Casual belt",
+      "Undershirts",
+      "Underwear",
+      "Workout T-shirts",
+      "Workout shorts",
+      "Workout shoes",
+      "Jacket",
+      "Slippers",
+    ]},
+    { name: "Toiletries", items: [
+      "Medication",
+      "Eyeglasses",
+      "Sunglasses",
+      "Eyeglass case",
+      "Contact lenses",
+      "Contact solution",
+      "Contact case",
+      "Hairbrush",
+      "Leave-in conditioner",
+      "Shaving cream",
+      "Razor",
+      "Razor blades",
+      "Toothbrush",
+      "Toothpaste",
+      "Mouthwash",
+      "Eyelid wipes",
+      "Nizoral shampoo",
+      "Medicated skin cream",
+      "Lotion",
+      "Face lotion",
+      "Deodorant",
+      "Gold bond powder",
+      "Lip balm",
+      "Sunscreen",
+    ]},
+    { name: "Tech", items: [
+      "Work laptop",
+      "Work laptop charger",
+      "Work laptop mouse",
+      "Personal laptop",
+      "Personal laptop charger",
+      "Personal laptop mouse",
+      "Anker thin power strip",
+      "Large Anker power bank",
+      "Plug-in Anker power bank",
+      "Mini Anker power bank",
+      "Headphones",
+      "USB-C charging cables (2)",
+      "Cell phone stand",
+      "Watch charger",
+      "Microfiber cloth (2)",
+      "Bluetooth speaker",
+      "Kindle",
+      "Spare AA battery",
+      "Laptop port adapter",
+      "HDMI cable",
+      "Mini DP to VGA",
+      "USB to USB-C",
+    ]},
+    { name: "Other", items: [
+      "Wallet",
+      "Keys",
+      "Cell phone",
+      "Passport",
+      "Spare credit card",
+      "Tissues",
+      "Headache meds",
+      "Clothes steamer",
+      "Personal fan",
+      "Protein bars",
+      "Liquid IV packets",
+      "Breath mints",
+      "Windshield phone mount",
+    ]},
+    { name: "Before Leaving the House", items: [
+      "Set thermostat",
+      "Take out trash / recycling",
+      "Check stove & appliances off",
+      "Close windows, turn off lights",
+      "Lock doors & garage",
+    ]}
+  ];
+
+  // ---------- Storage ----------
+  var storageOK = (function () {
+    try { var k = "__t"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return true; }
+    catch (e) { return false; }
+  })();
+
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function buildDefaultState() {
+    return {
+      version: 1,
+      categories: DEFAULTS.map(function (c) {
+        return {
+          id: uid(),
+          name: c.name,
+          collapsed: false,
+          items: c.items.map(function (t) { return { id: uid(), text: t, checked: false }; })
+        };
+      })
+    };
+  }
+
+  function sanitize(s) {
+    if (!s || typeof s !== "object" || !Array.isArray(s.categories)) return null;
+    var out = { version: 1, categories: [] };
+    s.categories.forEach(function (c) {
+      if (!c || typeof c.name !== "string") return;
+      var cat = { id: c.id || uid(), name: c.name, collapsed: !!c.collapsed, items: [] };
+      (Array.isArray(c.items) ? c.items : []).forEach(function (it) {
+        if (!it || typeof it.text !== "string") return;
+        cat.items.push({ id: it.id || uid(), text: it.text, checked: !!it.checked });
+      });
+      out.categories.push(cat);
+    });
+    return out;
+  }
+
+  function load() {
+    if (!storageOK) return buildDefaultState();
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        // One-time migration: an older version of this page saved under a
+        // previous key. Replace that old starter list with the new defaults.
+        try { localStorage.removeItem("packingList.v1"); } catch (e) {}
+      }
+      if (!raw) return buildDefaultState();
+      return sanitize(JSON.parse(raw)) || buildDefaultState();
+    } catch (e) {
+      return buildDefaultState();
+    }
+  }
+
+  function save() {
+    if (!storageOK) return;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  var state = load();
+
+  // ---------- DOM refs ----------
+  var $ = function (id) { return document.getElementById(id); };
+  var catsEl = $("cats");
+  var progressText = $("progressText");
+  var progressBar = $("progressBar");
+  var progressFill = $("progressFill");
+  var progressNote = $("progressNote");
+
+  function findCat(id) {
+    for (var i = 0; i < state.categories.length; i++) if (state.categories[i].id === id) return state.categories[i];
+    return null;
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // ---------- Render ----------
+  function render() {
+    catsEl.innerHTML = "";
+    if (!state.categories.length) {
+      catsEl.appendChild(el("div", "empty", "No categories yet. Add one below."));
+    }
+    state.categories.forEach(function (cat) {
+      catsEl.appendChild(renderCategory(cat));
+    });
+    updateProgress();
+  }
+
+  function renderCategory(cat) {
+    var sec = el("section", "cat" + (cat.collapsed ? " collapsed" : ""));
+    sec.dataset.catId = cat.id;
+
+    var head = el("div", "cat-head");
+    var title = el("button", "cat-title");
+    title.type = "button";
+    title.setAttribute("aria-expanded", String(!cat.collapsed));
+    title.appendChild(el("span", "chev", "▼"));
+    title.appendChild(el("span", null, cat.name));
+    var cc = el("span", "cat-count");
+    title.appendChild(cc);
+    title.addEventListener("click", function () {
+      cat.collapsed = !cat.collapsed;
+      sec.classList.toggle("collapsed", cat.collapsed);
+      title.setAttribute("aria-expanded", String(!cat.collapsed));
+      save();
+    });
+    head.appendChild(title);
+
+    var renameBtn = el("button", "icon-btn", "✏️");
+    renameBtn.type = "button";
+    renameBtn.setAttribute("aria-label", "Rename category " + cat.name);
+    renameBtn.title = "Rename category";
+    renameBtn.addEventListener("click", function () {
+      var name = prompt("Rename category:", cat.name);
+      if (name == null) return;
+      name = name.trim();
+      if (!name) return;
+      cat.name = name;
+      save();
+      render();
+    });
+    head.appendChild(renameBtn);
+
+    var delCatBtn = el("button", "icon-btn", "🗑");
+    delCatBtn.type = "button";
+    delCatBtn.setAttribute("aria-label", "Delete category " + cat.name);
+    delCatBtn.title = "Delete category";
+    delCatBtn.addEventListener("click", function () {
+      var n = cat.items.length;
+      confirmDialog({
+        title: "Delete \"" + cat.name + "\"?",
+        message: n ? "This removes the category and its " + n + " item" + (n === 1 ? "" : "s") + ". You can bring the starter list back with \"Restore default list\"." : "This removes the empty category.",
+        okLabel: "Delete",
+        danger: true
+      }).then(function (ok) {
+        if (!ok) return;
+        state.categories = state.categories.filter(function (c) { return c.id !== cat.id; });
+        save();
+        render();
+        toast("Category deleted");
+      });
+    });
+    head.appendChild(delCatBtn);
+    sec.appendChild(head);
+
+    var body = el("div", "cat-body");
+    var ul = el("ul", "items");
+    if (!cat.items.length) {
+      var li0 = el("li", "empty", "No items yet.");
+      ul.appendChild(li0);
+    }
+    cat.items.forEach(function (item) {
+      var li = el("li", "item");
+      var label = el("label", "row");
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = item.checked;
+      cb.dataset.itemId = item.id;
+      var span = el("span", "label-text", item.text);
+      cb.addEventListener("change", function () {
+        item.checked = cb.checked;
+        save();
+        updateProgress();
+      });
+      label.appendChild(cb);
+      label.appendChild(span);
+      li.appendChild(label);
+
+      var del = el("button", "del", "✕");
+      del.type = "button";
+      del.setAttribute("aria-label", "Remove " + item.text);
+      del.addEventListener("click", function () {
+        cat.items = cat.items.filter(function (i) { return i.id !== item.id; });
+        save();
+        li.remove();
+        if (!cat.items.length) ul.appendChild(el("li", "empty", "No items yet."));
+        updateProgress();
+      });
+      li.appendChild(del);
+      ul.appendChild(li);
+    });
+    body.appendChild(ul);
+
+    var form = el("form", "add-item");
+    form.autocomplete = "off";
+    var input = el("input", "text-input");
+    input.type = "text";
+    input.placeholder = "Add item…";
+    input.maxLength = 120;
+    input.setAttribute("aria-label", "Add item to " + cat.name);
+    var addBtn = el("button", "btn btn-sm", "+ Add");
+    addBtn.type = "submit";
+    form.appendChild(input);
+    form.appendChild(addBtn);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = input.value.trim();
+      if (!text) { input.focus(); return; }
+      cat.items.push({ id: uid(), text: text, checked: false });
+      save();
+      render();
+      // keep typing more items in the same category
+      var again = catsEl.querySelector('[data-cat-id="' + cat.id + '"] .add-item input');
+      if (again) again.focus();
+    });
+    body.appendChild(form);
+    sec.appendChild(body);
+    updateCategoryCount(sec, cat);
+    return sec;
+  }
+
+  function updateCategoryCount(sec, cat) {
+    var done = cat.items.filter(function (i) { return i.checked; }).length;
+    var cc = sec.querySelector(".cat-count");
+    if (cc) cc.textContent = cat.items.length ? done + "/" + cat.items.length : "";
+    sec.classList.toggle("all-done", cat.items.length > 0 && done === cat.items.length);
+  }
+
+  function updateProgress() {
+    var total = 0, done = 0;
+    state.categories.forEach(function (cat) {
+      total += cat.items.length;
+      cat.items.forEach(function (i) { if (i.checked) done++; });
+      var sec = catsEl.querySelector('[data-cat-id="' + cat.id + '"]');
+      if (sec) updateCategoryCount(sec, cat);
+    });
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    progressText.innerHTML = "";
+    var strong = el("strong", null, String(done));
+    progressText.appendChild(strong);
+    progressText.appendChild(document.createTextNode(" of " + total + " packed"));
+    progressFill.style.width = pct + "%";
+    progressBar.setAttribute("aria-valuenow", String(pct));
+    progressBar.classList.toggle("complete", total > 0 && done === total);
+    if (total === 0) progressNote.textContent = "";
+    else if (done === total) progressNote.textContent = "✅ All packed!";
+    else progressNote.textContent = pct + "% packed · " + (total - done) + " to go";
+  }
+
+  // ---------- Confirm dialog ----------
+  var overlay = $("overlay");
+  var modalTitle = $("modalTitle");
+  var modalMsg = $("modalMsg");
+  var modalOk = $("modalOk");
+  var modalCancel = $("modalCancel");
+  var pendingResolve = null;
+  var lastFocus = null;
+
+  function confirmDialog(opts) {
+    return new Promise(function (resolve) {
+      pendingResolve = resolve;
+      lastFocus = document.activeElement;
+      modalTitle.textContent = opts.title || "Are you sure?";
+      modalMsg.textContent = opts.message || "";
+      modalOk.textContent = opts.okLabel || "Confirm";
+      modalOk.className = "btn " + (opts.danger ? "btn-danger" : "btn-primary");
+      overlay.hidden = false;
+      modalCancel.focus();
+    });
+  }
+  function closeDialog(result) {
+    if (overlay.hidden) return;
+    overlay.hidden = true;
+    var r = pendingResolve; pendingResolve = null;
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+    if (r) r(result);
+  }
+  modalOk.addEventListener("click", function () { closeDialog(true); });
+  modalCancel.addEventListener("click", function () { closeDialog(false); });
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) closeDialog(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDialog(false); });
+
+  // ---------- Toast ----------
+  var toastEl = $("toast");
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+  }
+
+  // ---------- Mass clear / reset ----------
+  $("resetBtn").addEventListener("click", function () {
+    var anyChecked = state.categories.some(function (c) { return c.items.some(function (i) { return i.checked; }); });
+    if (!anyChecked) { toast("Nothing is checked yet"); return; }
+    confirmDialog({
+      title: "Reset all checkmarks?",
+      message: "This unchecks every item so the list is ready for your next trip. Your items and categories stay as they are.",
+      okLabel: "Uncheck all",
+      danger: true
+    }).then(function (ok) {
+      if (!ok) return;
+      state.categories.forEach(function (c) { c.items.forEach(function (i) { i.checked = false; }); });
+      save();
+      var boxes = catsEl.querySelectorAll('input[type="checkbox"]');
+      for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
+      updateProgress();
+      toast("All items unchecked");
+    });
+  });
+
+  // ---------- Add category ----------
+  $("addCatForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var input = $("newCatName");
+    var name = input.value.trim();
+    if (!name) { input.focus(); return; }
+    state.categories.push({ id: uid(), name: name, collapsed: false, items: [] });
+    input.value = "";
+    save();
+    render();
+    toast("Category added");
+  });
+
+  // ---------- Restore defaults ----------
+  $("restoreBtn").addEventListener("click", function () {
+    confirmDialog({
+      title: "Restore default list?",
+      message: "This replaces your current list with the original starter list and unchecks everything. Any items or categories you added will be removed.",
+      okLabel: "Restore",
+      danger: true
+    }).then(function (ok) {
+      if (!ok) return;
+      state = buildDefaultState();
+      save();
+      render();
+      toast("Default list restored");
+    });
+  });
+
+  // Keep tabs in sync if the list is open in more than one
+  window.addEventListener("storage", function (e) {
+    if (e.key === STORAGE_KEY) { state = load(); render(); }
+  });
+
+  if (!storageOK) {
+    $("storageNote").textContent = "Storage is unavailable in this browser, so changes won't be saved.";
+  }
+
+  render();
+})();
+</script>
+
+</body>
+</html>
